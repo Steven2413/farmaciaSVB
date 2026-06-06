@@ -1,0 +1,44 @@
+/* ===== COLORES CORPORATIVOS SVB ===== */
+
+/* Menú lateral */
+.main-sidebar {
+    background-color: #046c54 !important;
+}
+
+/* Encabezado del menú (logo) */
+.brand-link {
+    background-color: #00a884 !important;
+}
+
+.brand-link .brand-text {
+    color: white !important;
+}
+
+/* Hover en menú */
+.nav-sidebar .nav-link:hover {
+    background-color: #00a884 !important;
+    color: white !important;
+}
+
+/* Ítems activos */
+.nav-sidebar .nav-link.active {
+    background-color: #00a884 !important;
+    color: white !important;
+}
+
+/* Encabezados */
+.content-header h1 {
+    color: #046c54;
+    font-weight: 700;
+}
+
+/* Botón principal */
+.btn-svb {
+    background: #00a884;
+    border: none;
+    color: white;
+}
+
+.btn-svb:hover {
+    background: #046c54;
+}

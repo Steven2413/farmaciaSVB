@@ -1,0 +1,383 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Fuente general y Variables */
+:root {
+    --primary: #00a884;
+    --primary-dark: #046c54;
+    --bg-color: #f0fdfa; /* Un tono muy claro y limpio de verde aqua */
+    --text-dark: #1e293b;
+    --text-light: #64748b;
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.3);
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+/* Encabezado Premium */
+header {
+    background: linear-gradient(135deg, var(--primary-dark), #024b3a);
+    color: var(--white);
+    padding: 15px 40px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    position: relative;
+    z-index: 10;
+}
+
+header img {
+    height: 60px;
+    margin-right: 20px;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+    transition: transform 0.3s ease;
+}
+
+header img:hover {
+    transform: scale(1.05) rotate(-2deg);
+}
+
+header .titulo {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Barra de navegación Modernizada */
+.topnav {
+    background: var(--primary);
+    box-shadow: 0 4px 15px rgba(0, 168, 132, 0.2);
+    display: flex;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.topnav a {
+    display: block;
+    color: rgba(255, 255, 255, 0.9);
+    text-align: center;
+    padding: 16px 25px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.topnav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background-color: var(--white);
+    transition: width 0.3s ease;
+}
+
+.topnav a:hover, .topnav a.active {
+    color: var(--white);
+    background-color: rgba(255,255,255,0.1);
+}
+
+.topnav a:hover::after, .topnav a.active::after {
+    width: 80%;
+}
+
+form input[type="text"] {
+    width: 90%;
+    margin: 20px auto;
+    display: block;
+    padding: 15px;
+    border-radius: 12px;
+    border: 2px solid #e2e8f0;
+    outline: none;
+    font-family: 'Outfit', sans-serif;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+form input[type="text"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(0, 168, 132, 0.1);
+}
+
+/* Botones genéricos */
+.btn-svb {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: inline-block;
+}
+
+.btn-svb:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0, 168, 132, 0.3);
+}
+
+/* Componentes del Home */
+.hero-section {
+    position: relative;
+    padding: 80px 20px;
+    background: url('https://images.unsplash.com/photo-1585435557343-3b092031a831?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover fixed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 500px;
+    margin-bottom: 50px;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(135deg, rgba(4, 108, 84, 0.85), rgba(0, 168, 132, 0.75));
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: white;
+    max-width: 800px;
+    animation: fadeInDown 1s ease-out;
+}
+
+.hero-content h1 {
+    font-size: 56px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 35px;
+    font-weight: 300;
+}
+
+.hero-buttons .btn-svb {
+    padding: 15px 35px;
+    font-size: 18px;
+    border-radius: 30px;
+    background: white;
+    color: var(--primary-dark);
+}
+.hero-buttons .btn-svb:hover {
+    background: var(--bg-color);
+    box-shadow: 0 10px 25px rgba(255,255,255,0.3);
+}
+
+/* Features (Glassmorphism) */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: -100px auto 60px;
+    position: relative;
+    z-index: 5;
+    padding: 0 20px;
+}
+
+.feature-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 40px 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.feature-card:hover {
+    transform: translateY(-15px);
+}
+
+.feature-icon {
+    font-size: 45px;
+    color: var(--primary);
+    margin-bottom: 20px;
+    background: rgba(0, 168, 132, 0.1);
+    width: 90px;
+    height: 90px;
+    line-height: 90px;
+    border-radius: 50%;
+    display: inline-block;
+    transition: all 0.3s ease;
+}
+
+.feature-card:hover .feature-icon {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.1) rotate(5deg);
+}
+
+.feature-card h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: var(--primary-dark);
+}
+
+.feature-card p {
+    color: var(--text-light);
+    font-size: 15px;
+}
+
+/* Animations */
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Slider Original Adaptado (Por si se usa en otras vistas) */
+.slideshow-container {
+    max-width: 1000px;
+    position: relative;
+    margin: 40px auto;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.mySlides img {
+    width: 100%;
+    border-radius: 20px;
+}
+
+.text {
+    color: white;
+    font-size: 24px;
+    font-weight: 600;
+    padding: 15px;
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(4, 108, 84, 0.8);
+    backdrop-filter: blur(5px);
+    border-radius: 30px;
+    white-space: nowrap;
+}
+
+.prev, .next {
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    padding: 15px 20px;
+    margin-top: -25px;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    background: rgba(0,0,0,0.4);
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.prev { left: 20px; }
+.next { right: 20px; }
+
+.prev:hover, .next:hover {
+    background: var(--primary);
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 6px;
+    background-color: #cbd5e1;
+    border-radius: 50%;
+    display: inline-block;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.active, .dot:hover {
+    background-color: var(--primary);
+    transform: scale(1.3);
+}
+
+/* Footer Section */
+.modern-footer {
+    background: var(--primary-dark);
+    color: white;
+    padding: 60px 20px 20px;
+    margin-top: 80px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-col h4 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.footer-col h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--primary);
+}
+
+.footer-col p, .footer-col ul {
+    color: rgba(255,255,255,0.8);
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 12px;
+}
+
+.footer-col ul li a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none;
+    transition: color 0.3s, padding-left 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: white;
+    padding-left: 8px;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.6);
+}
